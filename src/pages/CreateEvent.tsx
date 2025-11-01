@@ -92,9 +92,9 @@ const CreateEvent = () => {
     }
 
     // Current participants validation
-    if (formData.currentParticipants < 0) {
+    if (formData.currentParticipants !== undefined && formData.currentParticipants < 0) {
       errors.currentParticipants = 'Current participants cannot be negative';
-    } else if (formData.currentParticipants > formData.maxParticipants) {
+    } else if (formData.currentParticipants !== undefined && formData.currentParticipants > formData.maxParticipants) {
       errors.currentParticipants = 'Current participants cannot exceed maximum';
     }
 

@@ -5,7 +5,6 @@ import type { Event, EventFilters } from '../types';
 import '../styles/EventList.css';
 
 const EventList = () => {
-  const [events, setEvents] = useState<Event[]>([]);
   const [filteredEvents, setFilteredEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -16,7 +15,6 @@ const EventList = () => {
       setLoading(true);
       setError(null);
       const data = await eventService.getAllEvents(filters);
-      setEvents(data);
       setFilteredEvents(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load events');
