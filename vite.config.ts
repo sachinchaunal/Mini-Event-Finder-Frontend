@@ -8,7 +8,7 @@ export default defineConfig({
     port: 3000,
     proxy: {
       '/api': {
-        target: 'http://localhost:5000',
+        target: 'https://mini-event-finder-backend-4lwc.onrender.com',
         changeOrigin: true,
       },
     },
